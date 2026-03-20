@@ -1,0 +1,142 @@
+/* 基礎重設與盒模型 */
+* {
+    box-sizing: border-box;
+    font-family: "Microsoft JhengHei", sans-serif;
+    /* border: solid 1px #ccc;  /* 除錯用線條 */
+}
+
+body {
+    background-color: #ff8c00;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+/* 主容器卡片 */
+.box {
+    width: 350px;
+    background-color: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0px 10px 30px rgba(0,0,0,0.1);
+    transition: 0.5s; /* 步驟八：位移平滑感 */
+    cursor: pointer;
+}
+
+/* 步驟八：滑鼠移入卡片往上提 */
+.box:hover {
+    transform: translateY(-10px);
+    box-shadow: 0px 15px 40px rgba(0,0,0,0.2);
+}
+
+/* 步驟二：上半部區塊 */
+.top {
+    height: 250px;
+    background-image: url('https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=800&q=80');
+    background-size: cover;
+    background-position: center;
+    position: relative; /* 關鍵：讓子元素相對此框定位 */
+}
+
+/* 步驟二 & 六：標題定位與漸層背景 */
+.top .name {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    margin: 0;
+    padding: 20px 15px 10px 15px;
+    color: white;
+    letter-spacing: 2px;
+    /* 步驟六：文字背後的漸層 */
+    background: linear-gradient(transparent, rgba(0,0,0,0.7));
+}
+
+.top .smallText {
+    font-size: 14px;
+    display: block;
+    font-weight: normal;
+    opacity: 0.8;
+}
+
+/* 步驟五：緞帶標籤 */
+.tag {
+    position: absolute;
+    top: 20px;
+    right: -10px;
+    background-color: #e67e22;
+    color: white;
+    padding: 5px 15px;
+    font-weight: bold;
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+}
+
+/* 步驟三：圓圈按鈕 (例如收藏或裝飾) */
+.cirbutton {
+    width: 50px;
+    height: 50px;
+    background-color: #e74c3c;
+    border-radius: 50%;
+    position: absolute;
+    right: 20px;
+    bottom: -25px; /* 壓在交界線上 */
+    border: white 3px solid;
+    transition: 0.3s;
+}
+
+.cirbutton:hover {
+    transform: scale(1.1);
+    background-color: #ff5e4d;
+}
+
+/* 步驟四：下半部資訊 */
+.bottom {
+    padding: 40px 20px 20px 20px;
+}
+
+.bottom ul {
+    list-style: none;
+    padding: 0;
+    font-size: 14px;
+    line-height: 1.8;
+    color: #555;
+    margin-bottom: 20px;
+}
+
+/* 步驟九 & 十：按鈕樣式 */
+.buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.btn {
+    text-decoration: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    font-size: 14px;
+    flex: 1;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.main-btn {
+    background-color: #34495e;
+    color: white;
+}
+
+.main-btn:hover {
+    background-color: #2c3e50;
+    filter: brightness(1.2);
+}
+
+.sub-btn {
+    border: 1px solid #34495e;
+    color: #34495e;
+}
+
+.sub-btn:hover {
+    background-color: #34495e;
+    color: white;
+}
